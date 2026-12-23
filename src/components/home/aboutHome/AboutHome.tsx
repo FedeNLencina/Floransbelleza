@@ -1,55 +1,72 @@
 import React from "react";
-import aboutImage from "../../../assets/images/about/Screenshot_298.png";
+import logoBadge from "../../../assets/images/logo/logo-badge.png";
 import "./aboutHome.css";
-import { useWindowDimensions } from "src/hooks/useWindowDimention";
+
+// Fotos de Melina y Milagros: cualquier archivo que empiece con "duenas" en
+// src/assets/images/about (jpg, jpeg, png o webp) aparece solo, ordenado por
+// nombre. Mientras no haya ninguno, la sección se apoya en el logo.
+const ownerPhotoModules = import.meta.glob<string>(
+  "../../../assets/images/about/duenas*.{jpg,jpeg,png,webp}",
+  { eager: true, import: "default" }
+);
+
+const photoAlts: Record<string, string> = {
+  "duenas-1": "Una de las dueñas trabajando en las uñas de una clienta en el salón",
+  "duenas-2": "Una de las dueñas haciendo un lifting de pestañas en el salón",
+};
+
+const ownerPhotos = Object.keys(ownerPhotoModules)
+  .sort()
+  .map((path) => {
+    const name = path.split("/").pop()!.replace(/\.[^.]+$/, "");
+    return {
+      src: ownerPhotoModules[path],
+      alt: photoAlts[name] ?? "Melina y Milagros en el salón",
+    };
+  });
 
 export function AboutHome() {
-  const { isMobile, isDesktop } = useWindowDimensions();
   return (
-    <div
-      className="container d-flex justify-content-center aboutHomeContainer "
-      data-aos="fade-left"
-      data-aos-easing="ease-in-sine"
-      data-aos-duration="1000"
-    >
-      <div className="row aboutHomeContainerRow">
-        {isDesktop && (
-          <div className="col-lg-6 col-12 d-flex justify-content-center align-items-center imgAboutHomeContainer">
-            <img src={aboutImage} className="imgAboutHome"></img>
-          </div>
-        )}
-
-        <div className="col-lg-6 col-12 d-flex justify-content-center align-items-center">
-          <div className="col-10 aboutHomeTitleContainer">
-            <h2 className="aboutHomeTitle">
-              Quienes
-              <br></br>
-              <span className="dividerAboutHome">somos</span>
-            </h2>
-            <p className="aboutHomeParagraph">
-              Comenzamos como un pequeño salón de manicuria en Villa de Mayo,
-              ofreciendo los mejores servicios personalizados de manicuria y
-              pestañas. Como sabemos que la belleza no esta centrada unicamente
-              en manos y pies, ampliamos servicios tratamientos faciales,
-              depilacion definitiva y body up. Nuestro deseo es que pases un
-              momento agradable cuando dejes tus manos en las de nuestros
-              profesionales que están altamente capacitados para embellecer tus
-              uñas, enseñarte a protegerlas y darte tips para cuidados
-              especiales. es un servicio estrategicamente pensado para que
-              puedas tener tus manos y pies impecables, siempre! Nos preocupamos
-              por la mejor calidad brindamos el mejor servicio al cliente. Este
-              enfoque nos permitió crecer y crear un equipo increíble apasionado
-              por todo lo que hacemos.
-            </p>
-          </div>
+    <section className="ownersSection" aria-labelledby="ownersTitle">
+      <div className="container ownersInner">
+        <div
+          className={`ownersMedia ${
+            ownerPhotos.length > 1
+              ? "hasPair"
+              : ownerPhotos.length === 1
+              ? "hasPhoto"
+              : ""
+          }`}
+        >
+          {ownerPhotos.length > 0 ? (
+            ownerPhotos.slice(0, 2).map((photo) => (
+              <img
+                key={photo.src}
+                src={photo.src}
+                alt={photo.alt}
+                className="ownersPhoto"
+                loading="lazy"
+              />
+            ))
+          ) : (
+            <img src={logoBadge} alt="" className="ownersBadge" />
+          )}
         </div>
 
-        {isMobile && (
-          <div className="col-lg-6 col-12 d-flex justify-content-center align-items-center imgAboutHomeContainer">
-            <img src={aboutImage} className="imgAboutHome"></img>
-          </div>
-        )}
+        <div className="ownersText">
+          <h2 id="ownersTitle" className="ownersTitle">
+            Somos Melina y&nbsp;Milagros
+          </h2>
+          <p className="ownersParagraph">
+            Empezamos como un pequeño salón de manicuría en Villa de Mayo y hoy
+            también hacemos pestañas, tratamientos faciales, depilación
+            definitiva y body up. Queremos que vengas a pasar un lindo momento:
+            cuidamos tus manos, te enseñamos a protegerlas y te damos tips para
+            que estén impecables siempre.
+          </p>
+          <p className="ownersPlace">Remedios de Escalada 2193, Villa de Mayo</p>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

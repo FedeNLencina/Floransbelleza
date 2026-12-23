@@ -5,26 +5,25 @@ export function Booking() {
   return (
     <div
       className="bookingContainer w-100"
-      data-aos="fade-right"
-      data-aos-easing="ease-in-sine"
-      data-aos-duration="1000"
     >
       <div className="blackBackground"></div>
       <div className="container d-flex flex-column justify-content-center">
         <div className="bookingContentContainer text-center">
-          <h2 className="bookingTitle">Reserva tu turno online</h2>
+          <h2 className="bookingTitle">Reservá tu turno online</h2>
           <p className="bookingParagraph">
-            En nuestra agenda online se encuentran nuestros servicios y
-            disponibilidad de los mismos. No te quedes sin tu turno!
+            En nuestra agenda online elegís el servicio, el día y el horario
+            que te quedan cómodos. La agenda se abre en tuturno.io.
           </p>
         </div>
         <div className="d-flex justify-content-center">
           <a
             href="https://www.tuturno.io/floransbelleza"
             target="_blank"
+            rel="noopener noreferrer"
             className="btn bookingButton"
+            data-book-cta
           >
-            Reserva online
+            Reservá tu turno
           </a>
         </div>
       </div>

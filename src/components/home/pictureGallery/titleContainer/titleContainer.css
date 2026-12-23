@@ -4,3 +4,17 @@
   justify-content: center;
   align-items: center;
 }
+
+.pictureGalleryTitle {
+  margin-bottom: 2rem;
+}
+
+.galleryTagline {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: rgb(98, 75, 59);
+  text-align: center;
+}

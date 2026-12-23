@@ -4,32 +4,21 @@
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
+  gap: 1.5rem;
   transform-style: preserve-3d;
   perspective: 500px;
-  margin: auto;
+  margin: 2rem auto 0;
 }
 .galleryPhotoContainer .box {
   position: relative;
   width: 250px;
   height: 250px;
-  background: #000;
+  /* Tono cálido mientras carga la foto, en vez de un cuadro negro. */
+  background: rgb(243, 236, 230);
   transition: 0.5s;
   transform-style: preserve-3d;
   overflow: hidden;
-  margin-right: 15px;
-  margin-top: 45px;
-  border-radius: 10%;
-}
-.galleryPhotoContainer:hover .box {
-  transform: rotateY(25deg);
-}
-.galleryPhotoContainer .box:hover ~ .box {
-  transform: rotateY(-25deg);
-}
-.galleryPhotoContainer .box:hover {
-  transform: rotateY(0deg) scale(1.25);
-  z-index: 1;
-  box-shadow: 0 25px 40px rgba(85, 85, 85, 0.5);
+  border-radius: 20px;
 }
 .galleryPhotoContainer .box .imgBx {
   position: absolute;
@@ -50,9 +39,6 @@
   opacity: 0;
   transition: 0.5s;
   mix-blend-mode: multiply;
-}
-.galleryPhotoContainer .box:hover .imgBx:before {
-  opacity: 1;
 }
 .galleryPhotoContainer .box .imgBx img {
   position: absolute;
@@ -100,13 +86,34 @@
   transform: translateY(0px);
 }
 
+/* El giro 3D solo con mouse: en pantallas táctiles quedaba trabado al tocar. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .galleryPhotoContainer:hover .box {
+    transform: rotateY(25deg);
+  }
+  .galleryPhotoContainer .box:hover ~ .box {
+    transform: rotateY(-25deg);
+  }
+  .galleryPhotoContainer .box:hover {
+    transform: rotateY(0deg) scale(1.25);
+    z-index: 1;
+    box-shadow: 0 25px 40px rgba(85, 85, 85, 0.5);
+  }
+  .galleryPhotoContainer .box:hover .imgBx:before {
+    opacity: 1;
+  }
+}
+
 @media (width<500px) {
   .galleryPhotoContainer {
     gap: 10px;
+    margin-top: 1.5rem;
   }
+  /* Dos columnas que llenan el ancho, con la misma separación en ambos sentidos. */
   .galleryPhotoContainer .box {
-    width: 150px;
-    height: 165px;
-    margin-right: 0;
+    width: calc(50% - 5px);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    padding: 0;
   }
 }

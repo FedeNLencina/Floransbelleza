@@ -1,58 +1,28 @@
 import React from "react";
 import "./testimonials.css";
 import { testimonials } from "../../utils/testimonials";
+import { Title } from "../commons/Title/Title";
 
+// Todas las reseñas a la vista: en celular se deslizan de costado (se asoma la
+// siguiente para que se note que hay más); en escritorio, una grilla de tres.
 export function Testimonials() {
   return (
-    <div
-      className="testimonialsContainer"
-      data-aos="fade-right"
-      data-aos-easing="ease-in-sine"
-      data-aos-duration="1000"
-    >
-      <div className="text-center testimonialsTitleContainer">
-        <h1 className="testimonialsTitle">Nuestros testimionios</h1>
-      </div>
-      <div className="container">
-        <div id="demo" className="carousel slide" data-bs-ride="true">
-          <div className="carousel-inner carouselContainer">
-            {testimonials.map((testimonial, index) => {
-              return (
-                <div
-                  key={index}
-                  className={`carousel-item ${index === 0 ? "active" : ""}`}
-                >
-                  <div className="carousel-caption carouselContentContainer">
-                    <p>{testimonial.description}</p>
-
-                    <div id="image-caption">{testimonial.name}</div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <a
-            className="carousel-control-prev"
-            data-bs-target="#demo"
-            data-bs-slide="prev"
-            href="#demo"
-            role="button"
-            data-slide="prev"
-          >
-            <i className="fas fa-arrow-left"></i>
-          </a>
-          <a
-            className="carousel-control-next"
-            data-bs-target="#demo"
-            data-bs-slide="next"
-            href="#demo"
-            role="button"
-            data-slide="next"
-          >
-            <i className="fas fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-    </div>
+    <section className="reviewsSection" aria-labelledby="reviewsTitle">
+      <Title titleText="Lo que dicen nuestras clientas" id="reviewsTitle" />
+      <ul className="reviewsList container">
+        {testimonials.map((testimonial) => (
+          <li key={testimonial.id} className="reviewItem">
+            <figure className="reviewFigure">
+              <blockquote className="reviewQuote">
+                <p>{testimonial.description}</p>
+              </blockquote>
+              <figcaption className="reviewAuthor">
+                {testimonial.name}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

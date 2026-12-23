@@ -70,11 +70,7 @@ export function InstagramFeed({ isContactPath }: InstagramFeedProps) {
     <>
       {loading && <Loader />}
       {!isContactPath && !loading && (
-        <div
-          data-aos="flip-left"
-          data-aos-easing="ease-in-sine"
-          data-aos-duration="1000"
-        >
+        <div>
           <div
             className="elfsight-app-2a936f9d-ea35-4533-807a-a4d7280cd216 instaLayout"
             data-elfsight-app-lazy

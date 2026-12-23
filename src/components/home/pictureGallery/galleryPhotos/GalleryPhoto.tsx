@@ -12,7 +12,7 @@ export default function GalleryPhoto({ galleryPhoto }: GalleryPhotoProps) {
       <div className="imgBx">
         <LazyLoadImage
           src={galleryPhoto.imagePath}
-          alt={galleryPhoto.title || "Gallery Photo"}
+          alt={galleryPhoto.title || "Trabajo realizado en Floran's Belleza"}
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />
       </div>

@@ -1,106 +1,79 @@
-.testimonialsContainer {
+.reviewsSection {
+  background-color: #fbf3ee;
+  padding: 4.5rem 0 4rem;
+}
+
+.reviewsList {
+  list-style: none;
+  margin: 2.5rem auto 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 3rem;
+}
+
+.reviewItem {
+  border-top: 1px solid rgba(98, 75, 59, 0.25);
+  padding-top: 1.25rem;
+}
+
+.reviewFigure {
+  margin: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-color: rgb(236, 173, 173);
-  font-family: "Open Sans";
-  margin-top: 30px;
+  gap: 0.75rem;
+  height: 100%;
 }
 
-#demo {
-  background: linear-gradient(112deg, #ffffff 50%, antiquewhite 50%);
-  max-width: 900px;
-  margin: auto;
-}
-
-.testimonialsTitleContainer {
-  background-color: #ffffff;
-  width: 100%;
-  padding-top: 30px;
-}
-
-.testimonialsTitle {
-  font-size: 3rem;
-  font-family: "Montserrat", sans-serif;
-  color: #151515;
-  font-weight: 600;
+.reviewQuote {
   margin: 0;
-  text-decoration: rgb(235, 122, 122);
-}
-
-.carouselContainer {
-  padding: 60px 0;
-}
-
-.carousel-caption {
-  position: initial;
-  z-index: 10;
-  padding: 6rem 8rem;
-  color: rgba(78, 77, 77, 0.856);
-  text-align: center;
-  font-size: 1.2rem;
+  font-family: var(--font-display);
   font-style: italic;
-  font-weight: bold;
-  line-height: 2rem;
-  height: 30vh;
+  font-weight: 500;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  color: #3b302a;
 }
 
-@media (max-width: 767px) {
-  .carousel-caption {
-    position: initial;
-    z-index: 10;
-    padding: 3rem 2rem;
-    color: rgba(78, 77, 77, 0.856);
-    text-align: center;
-    font-size: 0.7rem;
-    font-style: italic;
-    font-weight: bold;
-    line-height: 1.5rem;
+.reviewQuote p {
+  margin: 0;
+}
+
+.reviewAuthor {
+  margin-top: auto;
+  font-family: var(--font-label);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgb(98, 75, 59);
+}
+
+/* Celular y tablet: fila deslizable con la siguiente reseña asomando. */
+@media (max-width: 991.98px) {
+  .reviewsSection {
+    padding: 3.5rem 0 3rem;
   }
-}
 
-i {
-  background-color: rgb(236, 173, 173);
-  padding: 1.4rem;
-}
-@media (max-width: 767px) {
-  i {
-    padding: 0.8rem;
-  }
-}
-.carousel-control-prev {
-  justify-content: flex-start;
-}
-
-.carousel-control-next {
-  justify-content: flex-end;
-}
-.carousel-control-prev,
-.carousel-control-next {
-  transition: none;
-  opacity: unset;
-}
-
-@media (width<500px) {
-  .carouselContentContainer {
+  .reviewsList {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    font-size: 1rem;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    padding: 0 1.25rem 0.75rem;
+    max-width: none;
+    margin-top: 2rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(98, 75, 59, 0.35) transparent;
   }
 
-  .carouselContainer {
-    padding: 0;
+  .reviewItem {
+    flex: 0 0 min(80%, 340px);
+    scroll-snap-align: start;
   }
 
-  .testimonialsContainer {
-    margin-top: 0px;
-  }
-
-  .testimonialsTitle {
-    font-size: 1.5rem;
-    margin-bottom: 30px;
+  .reviewQuote {
+    font-size: 1.25rem;
   }
 }

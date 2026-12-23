@@ -8,3 +8,10 @@
     padding: 3rem 1rem;
   }
 }
+
+.serviceHomeHint {
+  text-align: center;
+  margin: 0 auto 1.5rem;
+  max-width: 40ch;
+  padding: 0 1rem;
+}

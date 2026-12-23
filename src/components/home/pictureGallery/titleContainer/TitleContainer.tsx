@@ -1,11 +1,12 @@
 import React from "react";
 import "./titleContainer.css";
+import { Title } from "../../../commons/Title/Title";
 
 export function TitleContainer() {
   return (
     <div className="pictureGalleryTitle">
-      <h2>Mira nuestra galleria</h2>
-      <h2>Deten el tiempo, mantente bella</h2>
+      <Title titleText="Mirá nuestros trabajos" />
+      <p className="galleryTagline">Detené el tiempo, mantenete bella</p>
     </div>
   );
 }

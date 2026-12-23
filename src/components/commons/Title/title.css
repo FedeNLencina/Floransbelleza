@@ -1,7 +1,9 @@
 .textTitle {
-  font-size: 3rem;
-  font-family: "Montserrat", sans-serif;
-  color: #151515;
+  font-size: var(--text-title);
+  font-family: var(--font-display);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #2a211b;
   font-weight: 600;
   margin: 0;
   text-decoration: rgb(235, 122, 122);
@@ -15,8 +17,9 @@
   width: 50%;
 }
 
-@media (width<500px) {
-  .textTitle {
-    font-size: 2rem;
-  }
+
+
+.textTitle {
+  margin-bottom: 0.75rem;
+  text-wrap: balance;
 }

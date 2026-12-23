@@ -1,74 +1,120 @@
-.aboutHomeContainer {
-  padding: 1rem 0;
+/* El momento fuerte de la página: las dueñas, sobre el marrón del logo. */
+.ownersSection {
+  background-color: rgb(98, 75, 59);
+  color: #faf2ea;
+  padding: 6rem 0;
 }
-.imgAboutHomeContainer {
-  padding: 3rem 0;
-  height: 100%;
+
+.ownersInner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
 }
-.imgAboutHome {
+
+.ownersMedia {
+  display: flex;
+  justify-content: center;
+}
+
+.ownersBadge {
+  width: clamp(180px, 22vw, 300px);
+  height: auto;
+  border-radius: 50%;
+}
+
+.ownersPhoto {
   width: 100%;
-  height: 40rem;
+  max-width: 440px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 18px;
 }
 
-.aboutHomeTitleContainer {
-  padding-top: 6rem;
-}
-.aboutHomeTitle {
-  font-size: 3rem;
-  font-family: "Montserrat", sans-serif;
-  color: #151515;
+.ownersTitle {
+  font-family: var(--font-display);
   font-weight: 600;
+  font-size: var(--text-display);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: #faf2ea;
   margin: 0;
+  text-wrap: balance;
 }
 
-.dividerAboutHome::before {
-  height: 3px;
-  width: 75px;
-  content: "";
-  margin-right: 1rem;
-  vertical-align: super;
-  display: inline-block;
-  background-color: #ffd8cb;
+.ownersParagraph {
+  margin: 1.75rem 0 0;
+  max-width: 52ch;
+  font-size: var(--text-lead);
+  /* Texto claro sobre fondo oscuro: un poco más de interlínea y aire. */
+  line-height: 1.68;
+  letter-spacing: 0.005em;
+  color: #f1e4d8;
 }
 
-.aboutHomeParagraph {
-  margin-top: 1rem;
-  font-size: 1.1rem;
+.ownersPlace {
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(250, 242, 234, 0.3);
+  max-width: 52ch;
+  font-family: var(--font-label);
+  font-size: var(--text-small);
+  letter-spacing: 0.04em;
+  color: #e6d5c6;
 }
 
-@media (width<500px) {
-  .aboutHomeContainer {
-    padding: 0;
-  }
-  .aboutHomeContainerRow {
-    width: 100%;
-  }
-  .aboutHomeTitleContainer {
-    padding-top: 3rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .aboutHomeTitle {
-    font-size: 2rem;
+/* Dos fotos: escalonadas, la segunda más abajo, para que se lean como un par. */
+.ownersMedia.hasPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.ownersMedia.hasPair .ownersPhoto {
+  max-width: none;
+}
+
+.ownersMedia.hasPair .ownersPhoto:nth-child(2) {
+  margin-top: 3.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .ownersSection {
+    padding: 4rem 0 4.5rem;
   }
 
-  .aboutHomeParagraph {
-    font-size: 0.9rem;
-    text-align: center;
-    margin-bottom: 0;
+  .ownersInner {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding: 0 1.5rem;
   }
 
-  .imgAboutHomeContainer {
-    padding-top: 1.5rem;
+  .ownersMedia {
+    justify-content: flex-start;
   }
 
-  .imgAboutHomeContainer {
-    height: auto;
+  .ownersBadge {
+    width: 132px;
   }
 
-  .imgAboutHome {
-    height: auto;
-    width: 90%;
+  .ownersMedia.hasPhoto {
+    justify-content: center;
+  }
+
+  .ownersMedia.hasPair {
+    gap: 0.75rem;
+  }
+
+  .ownersMedia.hasPair .ownersPhoto {
+    border-radius: 14px;
+  }
+
+  .ownersMedia.hasPair .ownersPhoto:nth-child(2) {
+    margin-top: 2.5rem;
+  }
+
+  .ownersParagraph {
+    font-size: var(--text-body);
   }
 }
