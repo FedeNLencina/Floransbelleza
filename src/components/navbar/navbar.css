@@ -1,6 +1,11 @@
 .logo {
-  height: 100px;
-  width: 100px;
+  height: 84px;
+  width: 84px;
+}
+
+/* El logo respira dentro de la barra en vez de tocar sus bordes. */
+.logoContainer {
+  padding: 0.5rem 0;
 }
 
 .nav {
@@ -46,7 +51,7 @@
   font-size: clamp(1.1rem, 1.35vw, 1.4rem);
   font-family: var(--font-label);
   background: linear-gradient(to right, transparent, transparent),
-    linear-gradient(to right, rgb(235, 122, 122), rgb(235, 122, 122));
+    linear-gradient(to right, var(--brown), var(--brown));
   background-size: 100% 0.1em, 0 0.1em;
   background-position: 100% 100%, 0 100%;
   background-repeat: no-repeat;
@@ -113,19 +118,63 @@
 .navBookLink:hover,
 .navBookLink:focus-visible {
   display: inline-block;
-  color: #fff;
-  background: rgb(98, 75, 59);
-  padding: 0.35em 1em 0.25em;
+  color: var(--cream);
+  background: var(--brown);
+  padding: 0.45em 1.1em 0.35em;
   border-radius: 999px;
   white-space: nowrap;
 }
 
 .navBookLink:hover,
 .navBookLink:focus-visible {
-  color: #fff;
-  background: rgb(78, 59, 46);
+  color: var(--cream);
+  background: var(--brown-deep);
 }
 
 .linksContainer .navbar-nav {
   align-items: center;
+}
+
+/* Página actual: el subrayado de hover queda fijo. */
+.navLink[aria-current="page"]:not(.navBookLink) {
+  background-size: 0 0.1em, 100% 0.1em;
+}
+
+/* Celular y tablet: logo más chico (más pantalla para el contenido) y menú
+   con filas cómodas para el pulgar. */
+@media (max-width: 991.98px) {
+  .logo {
+    height: 64px;
+    width: 64px;
+  }
+
+  .linksContainer .navbar-nav {
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 0.5rem 0 0 !important;
+  }
+
+  .linksContainer .nav-item {
+    padding: 0;
+  }
+
+  .linksContainer .navLink {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 0.25rem;
+    font-size: 1.5rem;
+    border-bottom: 1px solid rgba(98, 75, 59, 0.15);
+    background-position: 100% 85%, 0 85%;
+  }
+
+  .linksContainer .navBookLink,
+  .linksContainer .navBookLink:hover,
+  .linksContainer .navBookLink:focus-visible {
+    justify-content: center;
+    margin-top: 1.25rem;
+    min-height: 52px;
+    border-bottom: 0;
+    font-size: 1.25rem;
+  }
 }

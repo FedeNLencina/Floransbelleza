@@ -1,119 +1,115 @@
-#carouselExampleInterval {
-  width: 100%;
-}
-
-.rowContainer {
-  margin-right: 0;
-}
-
 .hero {
-  padding: 6% 0;
-  background-color: #f3f3f3;
-  position: relative;
-}
-
-.heroCarousel {
-  padding-top: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  max-width: 1120px;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .heroInfo {
-  padding-left: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .heroTitle {
-  font-size: clamp(2.6rem, 4.8vw, 4.25rem);
+  font-size: clamp(2.6rem, 4.6vw, 4.25rem);
   font-family: var(--font-display);
   line-height: 1.02;
   letter-spacing: -0.01em;
-  color: #2a211b;
+  color: var(--ink);
   font-weight: 600;
   margin: 0;
 }
 
-/* Segunda línea en itálica: la frase de marca habla en voz propia. */
 .heroTitleLine {
   display: block;
 }
 
+/* Segunda línea en itálica: la frase de marca habla en voz propia. */
 .heroTitleAccent {
   font-style: italic;
   font-weight: 500;
 }
 
-.heroLine {
-  border: 4px solid rgb(235, 122, 122);
-  border-radius: 5px;
-  margin-left: 20%;
-  width: 60%;
-}
-
-.heroTextContainer {
-  padding: 0 8rem;
-}
-
 .heroText {
+  max-width: 36ch;
+  margin: 1.5rem 0 2rem;
   font-size: var(--text-lead);
-  line-height: 1.6;
-  color: rgb(0, 0, 0);
-  margin-top: 2.25rem;
+  line-height: 1.55;
+  color: var(--ink);
+  text-wrap: pretty;
 }
 
-.heroButtonContainer {
-  padding-top: 2rem;
+/* Tres trabajos reales: una foto grande y dos apiladas, con el mismo radio
+   que la galería de abajo. */
+.heroMosaic {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.75rem;
+  aspect-ratio: 1.08 / 1;
 }
 
-.heroButton {
-  font-size: 1.3rem;
-  color: #151515;
-  padding: 0.5rem 1.5rem;
-  border-radius: 25px;
-  background-color: rgb(248, 214, 207);
+.heroPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  background: rgb(243, 236, 230);
 }
 
-.heroButton:hover {
-  background-color: rgb(255, 177, 163);
+.heroPhotoMain {
+  grid-row: 1 / span 2;
 }
 
-.carrousel {
-  height: 90vh;
-}
-
-.carrouselImage {
-  width: 85%;
-}
-
-@media (width<500px) {
-  #carouselExampleInterval {
-    width: 99%;
-  }
-
-  .carrouselImage {
-    width: 100%;
-  }
-
+/* Celular y tablet: texto centrado arriba y una tira de tres fotos debajo,
+   chica, para que la reserva siga en la primera pantalla. */
+@media (max-width: 991.98px) {
   .hero {
-    display: flex;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    text-align: center;
   }
 
   .heroInfo {
-    display: flex;
-    justify-content: center;
     align-items: center;
   }
 
-  .heroCarousel {
-    padding-right: 0%;
-    padding-top: 0;
-    height: 64vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    align-items: center;
+  .heroText {
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .heroTextContainer {
-    text-align: center;
-    padding: 0 0.5rem;
+  .heroMosaic {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+    aspect-ratio: auto;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+    gap: 0.5rem;
+  }
+
+  .heroPhoto {
+    aspect-ratio: 4 / 5;
+    height: auto;
+    border-radius: 14px;
+  }
+
+  .heroPhotoMain {
+    grid-row: auto;
+  }
+}
+
+@media (width < 500px) {
+  .hero {
+    padding-top: 1.75rem;
+    padding-bottom: 2.25rem;
+    gap: 1.5rem;
   }
 
   .heroTitle {
@@ -122,26 +118,6 @@
 
   .heroText {
     font-size: var(--text-body);
-    margin-top: 2rem;
-  }
-
-  .titleContainer {
-    padding-top: 0;
-  }
-
-  .heroButtonContainer {
-    display: flex;
-    justify-content: center;
-    padding-top: 1rem;
-  }
-
-  .heroButton {
-    font-size: 1.1rem;
-    padding: 0.3rem 1.3rem;
-  }
-
-  .rowContainer {
-    padding: 7% 0;
-    gap: 40px;
+    margin: 1rem auto 1.5rem;
   }
 }

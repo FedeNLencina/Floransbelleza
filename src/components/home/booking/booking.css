@@ -25,19 +25,6 @@
   z-index: 1;
 }
 
-.bookingButton {
-  font-size: 1.3rem;
-  color: #151515;
-  padding: 0.4rem 1.2rem;
-  border-radius: 25px;
-  background-color: rgb(248, 214, 207);
-  z-index: 1;
-}
-
-.bookingButton:hover {
-  background-color: rgb(255, 177, 163);
-}
-
 .bookingTitle {
   color: rgb(255, 251, 251);
   text-align: center;
@@ -61,9 +48,26 @@
   z-index: 1;
 }
 
+.bookingNote {
+  margin: 1rem 0 0;
+  padding: 0 1.25rem;
+  font-family: var(--font-label);
+  font-size: var(--text-small);
+  letter-spacing: 0.02em;
+  color: rgba(255, 251, 251, 0.88);
+  text-align: center;
+}
+
 @media (width<500px) {
   .bookingContainer {
-    padding: 60px 0px;
+    padding: 60px 0px 96px;
+  }
+  /* La nota de tuturno queda por arriba del botón flotante de WhatsApp. */
+  .bookingNote {
+    padding: 0 1.75rem;
+  }
+  .bookingTitle {
+    font-size: 2.15rem;
   }
   .bookingParagraph {
     font-size: 1.1rem;
@@ -78,4 +82,10 @@
   .bookingContainer {
     background-attachment: fixed;
   }
+}
+
+/* Todo el contenido por encima de la capa oscura de la foto. */
+.bookingContainer > .container {
+  position: relative;
+  z-index: 1;
 }

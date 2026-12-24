@@ -25,6 +25,9 @@ const ownerPhotos = Object.keys(ownerPhotoModules)
     };
   });
 
+const DIRECTIONS_URL =
+  "https://www.google.com/maps/dir/?api=1&destination=Floran%27s%20Belleza%2C%20Remedios%20de%20Escalada%202193%2C%20Villa%20de%20Mayo";
+
 export function AboutHome() {
   return (
     <section className="ownersSection" aria-labelledby="ownersTitle">
@@ -59,12 +62,22 @@ export function AboutHome() {
           </h2>
           <p className="ownersParagraph">
             Empezamos como un pequeño salón de manicuría en Villa de Mayo y hoy
-            también hacemos pestañas, tratamientos faciales, depilación
-            definitiva y body up. Queremos que vengas a pasar un lindo momento:
-            cuidamos tus manos, te enseñamos a protegerlas y te damos tips para
-            que estén impecables siempre.
+            también hacemos pestañas, cejas y tratamientos faciales. Queremos
+            que vengas a pasar un lindo momento: te atendemos con tiempo, te
+            enseñamos a cuidar tus uñas, tus pestañas y tu piel, y te damos tips
+            para que te veas bien entre turno y turno.
           </p>
-          <p className="ownersPlace">Remedios de Escalada 2193, Villa de Mayo</p>
+          <p className="ownersPlace">
+            Remedios de Escalada 2193, Villa de Mayo ·{" "}
+            <a
+              className="ownersPlaceLink"
+              href={DIRECTIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Cómo llegar
+            </a>
+          </p>
         </div>
       </div>
     </section>

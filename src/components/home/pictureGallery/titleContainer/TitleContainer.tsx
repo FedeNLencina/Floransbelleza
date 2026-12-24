@@ -6,7 +6,7 @@ export function TitleContainer() {
   return (
     <div className="pictureGalleryTitle">
       <Title titleText="Mirá nuestros trabajos" />
-      <p className="galleryTagline">Detené el tiempo, mantenete bella</p>
+      <p className="galleryTagline">Trabajos reales, hechos por nosotras en el salón.</p>
     </div>
   );
 }

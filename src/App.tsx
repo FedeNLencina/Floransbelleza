@@ -20,14 +20,19 @@ function App() {
   return (
     <BrowserRouter>
       <AosRefresher />
+      <a className="skipLink" href="#contenido">
+        Saltar al contenido
+      </a>
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/servicios" element={<ProductServices />} />
-        <Route path="/talleres" element={<Courses />} />
-        <Route path="/contacto" element={<Contact />} />
-      </Routes>
+      <div id="contenido" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/servicios" element={<ProductServices />} />
+          <Route path="/talleres" element={<Courses />} />
+          <Route path="/contacto" element={<Contact />} />
+        </Routes>
+      </div>
       <WhatsAppButton />
     </BrowserRouter>
   );

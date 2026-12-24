@@ -31,18 +31,20 @@
     justify-content: center;
     min-height: 52px;
     border-radius: 999px;
-    background: rgb(98, 75, 59);
-    color: #fff;
-    font-size: 1.05rem;
+    background: var(--brown);
+    color: var(--cream);
+    font-family: var(--font-label);
+    font-size: 1.1rem;
     font-weight: 600;
     text-decoration: none;
-    box-shadow: 0 6px 18px rgba(62, 45, 33, 0.28);
+    /* Anillo crema: la barra se distingue también sobre la banda marrón. */
+    box-shadow: 0 0 0 1.5px var(--cream), 0 6px 18px rgba(62, 45, 33, 0.28);
   }
 
   .mobileBookingLink:hover,
   .mobileBookingLink:focus-visible {
-    color: #fff;
-    background: rgb(78, 59, 46);
+    color: var(--cream);
+    background: var(--brown-deep);
   }
 }
 

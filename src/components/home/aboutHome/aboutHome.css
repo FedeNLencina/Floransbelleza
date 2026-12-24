@@ -59,8 +59,8 @@
   max-width: 52ch;
   font-family: var(--font-label);
   font-size: var(--text-small);
-  letter-spacing: 0.04em;
-  color: #e6d5c6;
+  letter-spacing: 0.03em;
+  color: #f1e4d8;
 }
 
 /* Dos fotos: escalonadas, la segunda más abajo, para que se lean como un par. */
@@ -117,4 +117,15 @@
   .ownersParagraph {
     font-size: var(--text-body);
   }
+}
+
+.ownersPlaceLink {
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.ownersPlaceLink:hover {
+  text-decoration-thickness: 2px;
 }

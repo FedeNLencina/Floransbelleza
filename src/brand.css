@@ -1,0 +1,108 @@
+/* Paleta de la marca, tomada del logo (marrón y crema) y del rosa de siempre. */
+:root {
+  --brown: rgb(98, 75, 59);
+  --brown-deep: rgb(78, 59, 46);
+  --cream: rgb(250, 242, 234);
+  --ink: #2a211b;
+  --blush: rgb(248, 214, 207);
+  --warm-paper: #f7f1ec;
+}
+
+/*
+ * Un solo botón para reservar, en todo el sitio: marrón lleno, texto crema.
+ * Sobre fotos oscuras se invierte (crema lleno, texto marrón).
+ */
+.bookCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.6rem 1.6rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brown);
+  color: var(--cream);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms ease-out, transform 180ms ease-out;
+}
+
+.bookCta:hover,
+.bookCta:focus-visible {
+  background: var(--brown-deep);
+  color: var(--cream);
+}
+
+.bookCta:active {
+  transform: translateY(1px);
+}
+
+.bookCta--onDark {
+  background: var(--cream);
+  color: var(--brown);
+}
+
+.bookCta--onDark:hover,
+.bookCta--onDark:focus-visible {
+  background: #fff;
+  color: var(--brown-deep);
+}
+
+/* Acciones secundarias: mismo tamaño, sin relleno, para que no compitan con reservar. */
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.6rem 1.5rem 0.5rem;
+  border: 1.5px solid var(--brown);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--brown);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 180ms ease-out, color 180ms ease-out;
+}
+
+.secondaryCta:hover,
+.secondaryCta:focus-visible {
+  background: var(--brown);
+  color: var(--cream);
+}
+
+/* Ícono de "se abre en otra pestaña" en los botones de reserva. */
+.externalHintIcon {
+  margin-left: 0.5em;
+  font-size: 0.72em;
+  opacity: 0.8;
+  vertical-align: 0.08em;
+}
+
+/* Links de texto secundarios: área de toque de 44px sin cambiar cómo se ven
+   (el relleno vertical se compensa con margen negativo). */
+.footerTextLink,
+.instagramMore a,
+.ownersPlaceLink,
+.serviceGalleryLink {
+  display: inline-block;
+  padding-block: 0.7rem;
+  margin-block: -0.7rem;
+}
+
+.contactLink {
+  min-height: 44px;
+}
+
+/* El botón de cerrar el menú, cómodo para el pulgar. */
+.offcanvas .btn-close {
+  padding: 0.85rem;
+  margin: 0;
+}

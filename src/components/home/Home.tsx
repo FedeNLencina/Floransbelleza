@@ -9,20 +9,23 @@ import { InstagramFeed } from "./instagramFeed/InstagramFeed";
 import { Footer } from "../footer/Footer";
 import { MobileBookingBar } from "./mobileBookingBar/MobileBookingBar";
 
-// Orden pensado para una visitante nueva: primero el trabajo real, después
-// quiénes somos y qué hacemos, las reseñas justo antes de pedir la reserva,
-// y al final Instagram y el mapa para quien quiere seguir mirando.
+// Orden pensado para una visitante nueva: primero el trabajo real (galería e
+// Instagram juntos), después quiénes somos y qué hacemos, las reseñas pegadas
+// a los servicios y justo antes de pedir la reserva. La visita termina en la
+// reserva y en el pie con la dirección y el mapa.
 export function Home() {
   return (
     <div style={{ overflow: "hidden" }}>
-      <Hero />
-      <PictureGalery />
-      <AboutHome />
-      <ServiceHome />
-      <Testimonials />
-      <Booking />
-      <InstagramFeed />
-      <Footer />
+      <main>
+        <Hero />
+        <PictureGalery />
+        <InstagramFeed />
+        <AboutHome />
+        <ServiceHome />
+        <Testimonials />
+        <Booking />
+      </main>
+      <Footer quietBooking />
       <MobileBookingBar />
     </div>
   );

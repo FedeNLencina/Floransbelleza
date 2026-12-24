@@ -21,6 +21,8 @@ export const ProductServiceContainer = () => {
 
         photoGalleryRef.forEach((document) => {
           const documentRef = document.data();
+          // Igual que en el inicio: un servicio con isActive en false no se muestra.
+          if (documentRef.isActive === false) return;
           const photoGalleryObject: ServiceListItem = {
             id: documentRef.id,
             title: documentRef.title,

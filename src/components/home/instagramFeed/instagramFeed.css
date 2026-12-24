@@ -1,0 +1,55 @@
+.instagramSection {
+  padding: clamp(1rem, 3vw, 2rem) 1.25rem clamp(3rem, 5vw, 4rem);
+}
+
+.instagramSection .textTitle {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+/* El feed con el mismo ancho que la galería de arriba, recortado a una sola
+   fila: los últimos posteos, no un segundo muro de fotos. */
+.instagramFrame {
+  max-width: 1072px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 3.02 / 1;
+  background: rgb(243, 236, 230);
+}
+
+/* Con una sola fila las flechas del carrusel quedaban cortadas a la mitad. */
+.instagramSection .eapps-instagram-feed-posts-slider-nav {
+  display: none !important;
+}
+
+/* En el celular Elfsight muestra una foto por fila: queda una sola. */
+@media (max-width: 767.98px) {
+  .instagramFrame {
+    aspect-ratio: 1.01 / 1;
+  }
+}
+
+/* La cabecera de Elfsight (botón azul "Seguir" y contadores) no es de la
+   marca: el título y el link de abajo ya cumplen esa función. */
+.instagramSection .eapps-instagram-feed-header {
+  display: none !important;
+}
+
+.instagramMore {
+  margin: 1.5rem 0 0;
+  text-align: center;
+}
+
+.instagramMore a {
+  font-family: var(--font-label);
+  font-weight: 600;
+  color: var(--brown);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.instagramMore a:hover {
+  color: var(--brown-deep);
+  text-decoration-thickness: 2px;
+}

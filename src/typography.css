@@ -98,16 +98,6 @@ h3 {
   text-wrap: balance;
 }
 
-/* Botones y llamados a la acción: la misma voz que la navegación. */
-.heroButton,
-.bookingButton,
-.buttonCommon,
-.footerBookLink,
-.mobileBookingLink {
-  font-family: var(--font-label);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
 
 /* ── Superficies del navegador: también llevan la marca ── */
 
@@ -126,7 +116,7 @@ h3 {
 /* Sobre fondos marrones el anillo pasa a crema para seguir viéndose. */
 .ownersSection :focus-visible,
 .mobileBookingBar :focus-visible,
-.footerBookLink:focus-visible,
+.bookCta:focus-visible,
 .navBookLink:focus-visible,
 .mobileBookingLink:focus-visible {
   outline-color: rgb(250, 242, 234);
@@ -155,4 +145,28 @@ a {
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* Link para saltar el menú: invisible hasta que llega el foco del teclado. */
+.skipLink {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 2000;
+  padding: 0.6em 1.1em 0.5em;
+  border-radius: 999px;
+  background: var(--brown);
+  color: var(--cream);
+  font-family: var(--font-label);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skipLink:focus {
+  top: 1rem;
+  color: var(--cream);
+}
+
+#contenido:focus {
+  outline: none;
 }

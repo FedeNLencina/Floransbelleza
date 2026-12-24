@@ -116,4 +116,44 @@
     aspect-ratio: 4 / 5;
     padding: 0;
   }
+  /* Seis fotos alcanzan para mostrar el trabajo sin alejar los servicios. */
+  .galleryPhotoContainer .box:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+/* Etiqueta del servicio sobre cada foto: une la galería con la carta. */
+.galleryPhotoContainer .box {
+  margin: 0;
+}
+
+.galleryLabel {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 2;
+  max-width: calc(100% - 1.2rem);
+  padding: 0.3em 0.75em 0.2em;
+  border-radius: 999px;
+  background: rgba(250, 242, 234, 0.94);
+  color: var(--brown-deep);
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (width < 500px) {
+  .galleryLabel {
+    left: 0.45rem;
+    bottom: 0.45rem;
+    max-width: calc(100% - 0.9rem);
+    font-size: 0.75rem;
+    /* En fotos chicas la etiqueta puede pasar a dos líneas en vez de cortarse. */
+    white-space: normal;
+    border-radius: 12px;
+  }
 }

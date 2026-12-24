@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { ExternalHint } from "@components/commons/ExternalHint/ExternalHint";
 import "./mobileBookingBar.css";
 
 const BOOKING_URL = "https://www.tuturno.io/floransbelleza";
@@ -59,6 +60,7 @@ export function MobileBookingBar() {
         tabIndex={visible ? 0 : -1}
       >
         Reservá tu turno
+        <ExternalHint />
       </a>
     </div>
   );

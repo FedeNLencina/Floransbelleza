@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { ExternalHint } from "@components/commons/ExternalHint/ExternalHint";
 import Logo from "../../assets/images/logo/logo-badge.png";
 import "./navbar.css";
 import { Link, useLocation } from "react-router-dom";
@@ -144,7 +145,8 @@ export function Navbar() {
                     rel="noopener noreferrer"
                     className="navLink navBookLink"
                   >
-                    Reservar turno
+                    Reservá tu turno
+                    <ExternalHint />
                   </a>
                 </li>
               </ul>

@@ -10,6 +10,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem 3rem;
+  max-width: 1072px;
 }
 
 .reviewItem {
@@ -48,32 +49,38 @@
   color: rgb(98, 75, 59);
 }
 
-/* Celular y tablet: fila deslizable con la siguiente reseña asomando. */
+/* Tablet: dos columnas con las seis reseñas. */
 @media (max-width: 991.98px) {
   .reviewsSection {
     padding: 3.5rem 0 3rem;
   }
 
   .reviewsList {
-    display: flex;
-    gap: 1.25rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1.25rem;
-    padding: 0 1.25rem 0.75rem;
-    max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 2.5rem;
     margin-top: 2rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(98, 75, 59, 0.35) transparent;
-  }
-
-  .reviewItem {
-    flex: 0 0 min(80%, 340px);
-    scroll-snap-align: start;
+    padding: 0 1.25rem;
   }
 
   .reviewQuote {
     font-size: 1.25rem;
+  }
+}
+
+/* Celular: tres reseñas una debajo de la otra, sin deslizar. Alcanza para
+   convencer y no aleja la banda de reserva que viene después. */
+@media (max-width: 575.98px) {
+  .reviewsList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .reviewItem:nth-child(n + 4) {
+    display: none;
+  }
+
+  /* Aire abajo para que el botón flotante de WhatsApp no tape la última. */
+  .reviewsSection {
+    padding-bottom: 5.5rem;
   }
 }

@@ -18,7 +18,7 @@ Sitio de marketing de Floran's Belleza ("Floransbelleza"), un salón de belleza 
 
 ## Positioning
 
-Un salón de barrio atendido por sus dos dueñas. Su fuerte es el diseño de uñas personalizado, y además ofrecen pestañas, tratamientos faciales y depilación, así la clienta puede cuidarse más allá de manos y pies en un solo lugar. Prometen un momento tranquilo y agradable ("un lindo momento para una misma") con profesionales muy bien capacitadas.
+Un salón de barrio atendido por sus dos dueñas. Su fuerte es el diseño de uñas personalizado, y además ofrecen pestañas, cejas y tratamientos faciales, así la clienta puede cuidarse más allá de manos y pies en un solo lugar. Prometen un momento tranquilo y agradable ("un lindo momento para una misma") con profesionales muy bien capacitadas.
 
 ## Operating Context
 
@@ -31,7 +31,7 @@ Un salón de barrio atendido por sus dos dueñas. Su fuerte es el diseño de uñ
 
 - Stack: React 18 + Vite + TypeScript, React Router, Bootstrap 5 (CDN), AOS / animate.css, Firebase. Publicado en Vercel como SPA (todas las rutas redirigen a /).
 - Rutas: Inicio (/), Nosotras (/about), Servicios (/servicios), Talleres (/talleres), Contacto (/contacto).
-- Servicios: Manicura, Pedicura, Lifting (pestañas), Skin Care, Depilación (incluida la depilación definitiva) y Body Up.
+- Servicios (según la agenda de tuturno.io): Manicuría (manos y pies: semipermanente, capping en gel o polygel, soft gel, esmaltado tradicional, belleza de manos), Pestañas y cejas (lifting, extensiones pelo por pelo, perfilado, diseño y laminado), Faciales (facial profundo personalizado) y Combos. No ofrecen depilación ni body up.
 - Talleres: cursos presenciales que se dictan en el salón y que ya están en marcha. La página actual es provisoria (tarjetas de "Cursos online") y no los refleja. Todavía no están documentados los nombres, fechas, precios ni la forma de inscripción: hay que preguntarlos antes de escribir nada.
 - El sitio no muestra precios. No inventarlos.
 

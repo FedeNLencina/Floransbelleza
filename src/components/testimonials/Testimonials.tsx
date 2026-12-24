@@ -3,8 +3,8 @@ import "./testimonials.css";
 import { testimonials } from "../../utils/testimonials";
 import { Title } from "../commons/Title/Title";
 
-// Todas las reseñas a la vista: en celular se deslizan de costado (se asoma la
-// siguiente para que se note que hay más); en escritorio, una grilla de tres.
+// Reseñas a la vista, sin carrusel: seis en escritorio y tablet, las tres
+// primeras apiladas en el celular.
 export function Testimonials() {
   return (
     <section className="reviewsSection" aria-labelledby="reviewsTitle">
