@@ -3,13 +3,15 @@ import "./title.css";
 
 type TitleProps = {
   titleText: string;
+  id?: string;
 };
 
-export const Title = ({ titleText }: TitleProps) => {
+export const Title = ({ titleText, id }: TitleProps) => {
   return (
     <div className="text-center">
-      <h2 className="textTitle">{titleText}</h2>
-      <hr className="line" />
+      <h2 className="textTitle" id={id}>
+        {titleText}
+      </h2>
     </div>
   );
 };

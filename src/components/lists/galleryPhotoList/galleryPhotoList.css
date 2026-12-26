@@ -4,32 +4,21 @@
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
+  gap: 1.5rem;
   transform-style: preserve-3d;
   perspective: 500px;
-  margin: auto;
+  margin: 2rem auto 0;
 }
 .galleryPhotoContainer .box {
   position: relative;
   width: 250px;
   height: 250px;
-  background: #000;
+  /* Tono cálido mientras carga la foto, en vez de un cuadro negro. */
+  background: rgb(243, 236, 230);
   transition: 0.5s;
   transform-style: preserve-3d;
   overflow: hidden;
-  margin-right: 15px;
-  margin-top: 45px;
-  border-radius: 10%;
-}
-.galleryPhotoContainer:hover .box {
-  transform: rotateY(25deg);
-}
-.galleryPhotoContainer .box:hover ~ .box {
-  transform: rotateY(-25deg);
-}
-.galleryPhotoContainer .box:hover {
-  transform: rotateY(0deg) scale(1.25);
-  z-index: 1;
-  box-shadow: 0 25px 40px rgba(85, 85, 85, 0.5);
+  border-radius: 20px;
 }
 .galleryPhotoContainer .box .imgBx {
   position: absolute;
@@ -50,9 +39,6 @@
   opacity: 0;
   transition: 0.5s;
   mix-blend-mode: multiply;
-}
-.galleryPhotoContainer .box:hover .imgBx:before {
-  opacity: 1;
 }
 .galleryPhotoContainer .box .imgBx img {
   position: absolute;
@@ -100,13 +86,74 @@
   transform: translateY(0px);
 }
 
+/* El giro 3D solo con mouse: en pantallas táctiles quedaba trabado al tocar. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .galleryPhotoContainer:hover .box {
+    transform: rotateY(25deg);
+  }
+  .galleryPhotoContainer .box:hover ~ .box {
+    transform: rotateY(-25deg);
+  }
+  .galleryPhotoContainer .box:hover {
+    transform: rotateY(0deg) scale(1.25);
+    z-index: 1;
+    box-shadow: 0 25px 40px rgba(85, 85, 85, 0.5);
+  }
+  .galleryPhotoContainer .box:hover .imgBx:before {
+    opacity: 1;
+  }
+}
+
 @media (width<500px) {
   .galleryPhotoContainer {
     gap: 10px;
+    margin-top: 1.5rem;
   }
+  /* Dos columnas que llenan el ancho, con la misma separación en ambos sentidos. */
   .galleryPhotoContainer .box {
-    width: 150px;
-    height: 165px;
-    margin-right: 0;
+    width: calc(50% - 5px);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    padding: 0;
+  }
+  /* Seis fotos alcanzan para mostrar el trabajo sin alejar los servicios. */
+  .galleryPhotoContainer .box:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+/* Etiqueta del servicio sobre cada foto: une la galería con la carta. */
+.galleryPhotoContainer .box {
+  margin: 0;
+}
+
+.galleryLabel {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 2;
+  max-width: calc(100% - 1.2rem);
+  padding: 0.3em 0.75em 0.2em;
+  border-radius: 999px;
+  background: rgba(250, 242, 234, 0.94);
+  color: var(--brown-deep);
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (width < 500px) {
+  .galleryLabel {
+    left: 0.45rem;
+    bottom: 0.45rem;
+    max-width: calc(100% - 0.9rem);
+    font-size: 0.75rem;
+    /* En fotos chicas la etiqueta puede pasar a dos líneas en vez de cortarse. */
+    white-space: normal;
+    border-radius: 12px;
   }
 }

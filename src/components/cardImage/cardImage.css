@@ -10,7 +10,7 @@
   background-color: #fff;
   color: #444;
   display: inline-block;
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-label);
   font-size: 24px;
   margin: 8px;
   max-width: 315px;

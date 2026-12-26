@@ -7,9 +7,6 @@ export function PictureGalery() {
   return (
     <div
       className="pictureGalleryMainContainer"
-      data-aos="flip-left"
-      data-aos-easing="ease-in-sine"
-      data-aos-duration="1000"
     >
       <div className="container">
         <TitleContainer />

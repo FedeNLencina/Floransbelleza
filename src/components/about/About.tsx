@@ -37,8 +37,7 @@ export default function About() {
               <p className="aboutHomeParagraph">
                 Hola a todos! Somos Melina y Milagros. Como sabemos que la
                 belleza no esta centrada unicamente en manos y pies, ampliamos
-                servicios tratamientos faciales, depilacion definitiva y body
-                up. Nuestro deseo es que pases un momento agradable cuando dejes
+                servicios a pestañas, cejas y tratamientos faciales. Nuestro deseo es que pases un momento agradable cuando dejes
                 tus manos en las de nuestros profesionales que están altamente
                 capacitados para embellecer tus uñas, enseñarte a protegerlas y
                 darte tips para cuidados especiales. es un servicio

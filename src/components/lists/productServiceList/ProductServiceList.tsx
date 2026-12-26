@@ -19,20 +19,16 @@ export const ProductServiceList = ({ services }: ProductServiceListProps) => {
   return (
     <>
       <div className="row">
-        {services.map((service) => {
-          return (
-            <>
-              <CardImage 
-                element={service}
-                key={service.id}
-                openModal={openModal}
-                
-              />
-              <ModalImage imgPath={imgPath} title={serviceTitle} />
-            </>
-          );
-        })}
+        {services.map((service, index) => (
+          <CardImage
+            element={service}
+            key={service.id ?? index}
+            openModal={openModal}
+          />
+        ))}
       </div>
+      {/* Un solo modal compartido: antes se repetía uno por servicio, con el mismo id. */}
+      <ModalImage imgPath={imgPath} title={serviceTitle} />
     </>
   );
 };

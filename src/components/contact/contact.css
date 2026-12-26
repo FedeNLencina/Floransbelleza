@@ -41,7 +41,7 @@
 
 .topSectionTitle {
   color: rgb(255, 255, 255);
-  font-family: "Lora", serif;
+  font-family: var(--font-display);
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: -0.015625rem;
@@ -49,7 +49,7 @@
 
 .topSectionText {
   color: rgb(255, 255, 255);
-  font-family: "Lora", serif;
+  font-family: var(--font-display);
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: -0.015625rem;
@@ -62,7 +62,7 @@
 
 .contactFirstSectionTitle {
   font-size: 3rem;
-  font-family: "Montserrat", sans-serif;
+  font-family: var(--font-display);
   color: #151515;
   font-weight: 600;
   margin: 0;
