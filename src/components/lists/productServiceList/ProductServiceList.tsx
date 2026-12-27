@@ -9,26 +9,19 @@ type ProductServiceListProps = {
 
 export const ProductServiceList = ({ services }: ProductServiceListProps) => {
   const [imgPath, setImgPath] = useState<string>("");
-  const [serviceTitle, setServiceTitle] = useState<string>("");
-
-  const openModal = (imgPath: string, serviceTitle: string) => {
-    setImgPath(imgPath);
-    setServiceTitle(serviceTitle);
-  };
+  const openModal = (imgPath: string) => setImgPath(imgPath);
 
   return (
     <>
-      <div className="row">
+      <ul className="servicePhotoGrid">
         {services.map((service, index) => (
-          <CardImage
-            element={service}
-            key={service.id ?? index}
-            openModal={openModal}
-          />
+          <li key={service.id ?? index}>
+            <CardImage element={service} openModal={openModal} />
+          </li>
         ))}
-      </div>
-      {/* Un solo modal compartido: antes se repetía uno por servicio, con el mismo id. */}
-      <ModalImage imgPath={imgPath} title={serviceTitle} />
+      </ul>
+      {/* Un solo modal compartido para todas las fotos. */}
+      <ModalImage imgPath={imgPath} />
     </>
   );
 };

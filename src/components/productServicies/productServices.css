@@ -1,0 +1,44 @@
+.servicesHeaderActions {
+  margin-top: 2rem;
+}
+
+.servicesMenuWrap {
+  padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+/* La carta más angosta que la página: se lee como una lista, no como tabla. */
+.servicesMenu {
+  max-width: 46rem;
+}
+
+.servicesCombos {
+  margin: 1.5rem 0 0;
+  color: #5c4a3d;
+}
+
+.servicesPhotos {
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+  background: var(--warm-paper);
+}
+
+.servicesPhotosTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.servicesPhotosLead {
+  margin: 0.75rem 0 2rem;
+  font-size: var(--text-lead);
+  color: #5c4a3d;
+}
+
+.servicesPhotosFallback {
+  max-width: 44ch;
+  margin: 0;
+  color: #5c4a3d;
+}

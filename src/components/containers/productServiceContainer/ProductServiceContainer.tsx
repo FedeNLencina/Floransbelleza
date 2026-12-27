@@ -1,52 +1,64 @@
 import React, { useEffect, useState } from "react";
-import { productServices } from "../../../utils/productServices";
 import { ProductServiceList } from "../../lists/productServiceList/ProductServiceList";
 import { ServiceListItem } from "src/types/ServiceListItem";
 import { getDocs, collection } from "firebase/firestore";
 import { db } from "src/firebase/config.database";
 import { Loader } from "@components/loader/Loader";
+import { INSTAGRAM_URL } from "src/utils/serviceCategories";
+
+type LoadStatus = "loading" | "ready" | "failed";
 
 export const ProductServiceContainer = () => {
-  const [servicesArray, setServicesArray] = useState<Array<ServiceListItem>>(
-    []
-  );
+  const [services, setServices] = useState<ServiceListItem[]>([]);
+  const [status, setStatus] = useState<LoadStatus>("loading");
 
   useEffect(() => {
+    let cancelled = false;
     const getData = async () => {
       try {
-        const photoGalleryRef = await getDocs(
-          collection(db, "servicesGallery")
-        );
-        const newArray: ServiceListItem[] = [];
-
-        photoGalleryRef.forEach((document) => {
-          const documentRef = document.data();
+        const snapshot = await getDocs(collection(db, "servicesGallery"));
+        const list: ServiceListItem[] = [];
+        snapshot.forEach((document) => {
+          const data = document.data();
           // Igual que en el inicio: un servicio con isActive en false no se muestra.
-          if (documentRef.isActive === false) return;
-          const photoGalleryObject: ServiceListItem = {
-            id: documentRef.id,
-            title: documentRef.title,
-            imagePath: documentRef.image,
+          if (data.isActive === false || !data.image) return;
+          list.push({
+            id: data.id ?? document.id,
+            title: data.title,
+            imagePath: data.image,
             description: "",
-          };
-          newArray.push(photoGalleryObject);
+          });
         });
-        setServicesArray(newArray);
+        if (cancelled) return;
+        setServices(list);
+        setStatus("ready");
       } catch (e) {
-        console.log("Error getting cached document:", e);
+        console.error("No se pudieron cargar las fotos de servicios:", e);
+        if (!cancelled) setStatus("failed");
       }
     };
 
     getData();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  return (
-    <div className="container">
-      {servicesArray.length < 1 && <Loader />}
+  if (status === "loading") return <Loader label="Cargando fotos…" />;
 
-      {servicesArray.length > 0 && (
-        <ProductServiceList services={servicesArray} />
-      )}
-    </div>
-  );
+  // Sin fotos: mandamos a Instagram, donde siempre están las más recientes.
+  if (status === "failed" || services.length === 0) {
+    return (
+      <p className="servicesPhotosFallback">
+        {status === "failed" ? "No pudimos cargar las fotos. " : ""}
+        Mirá los trabajos más recientes en{" "}
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+          nuestro Instagram
+        </a>
+        .
+      </p>
+    );
+  }
+
+  return <ProductServiceList services={services} />;
 };

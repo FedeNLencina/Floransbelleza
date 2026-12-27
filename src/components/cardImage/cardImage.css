@@ -1,128 +1,72 @@
-.cardCol {
-  padding-top: 1rem;
-}
-
-.card {
-  position: relative;
-}
-
-.card {
-  background-color: #fff;
-  color: #444;
-  display: inline-block;
-  font-family: var(--font-label);
-  font-size: 24px;
-  margin: 8px;
-  max-width: 315px;
-  min-width: 230px;
-  overflow: hidden;
-  position: relative;
-  text-align: center;
-  width: 100%;
-}
-
-.card * {
-  -webkit-box-sizing: border-box;
-  box-sizing: border-box;
-  -webkit-transition: all 0.45s ease;
-  transition: all 0.45s ease;
-}
-
-.card:after {
-  background-color: rgb(231, 173, 173);
-  height: 150%;
-  bottom: -145%;
-  content: "";
-  left: 0;
-  right: 0;
-  position: absolute;
-  -webkit-transition: all 0.5s linear;
-  transition: all 0.5s linear;
-}
-
-.card .cardImg {
-  vertical-align: top;
-  max-width: 100%;
-  backface-visibility: hidden;
-}
-
-.card figcaption {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  align-items: center;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  line-height: 1.1em;
-  opacity: 0;
-  -webkit-transition-delay: 0s;
-  transition-delay: 0s;
-}
-
-.card h3 {
-  font-size: 1em;
-  font-weight: 400;
-  letter-spacing: 1px;
+/* Grilla de fotos de servicios: parejas, sin efectos de entrada. */
+.servicePhotoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
   margin: 0;
-  text-transform: uppercase;
+  padding: 0;
+  list-style: none;
 }
 
-.card h3 span {
+/* Cada foto es un botón: sin estilos de botón, con un leve acercamiento. */
+.servicePhoto {
   display: block;
-  font-weight: 700;
-}
-
-.card a {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 1;
-}
-
-.card:hover{
-  cursor: pointer;
-}
-
-.card:hover > img,
-.card.hover > img {
-  opacity: 0.1;
-}
-
-.card:hover:after,
-.card.hover:after {
-  bottom: 95%;
-}
-
-.card:hover figcaption,
-.card.hover figcaption {
-  opacity: 1;
-  -webkit-transition-delay: 0.4s;
-  transition-delay: 0.4s;
-}
-
-.cardImg {
-  height: auto;
   width: 100%;
-  transition-property: opacity;
-  transition-duration: 0.5s;
-  transition-timing-function: ease-in-out;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgb(243, 236, 230);
+  cursor: zoom-in;
 }
 
-.cardTitle {
-  position: absolute;
-  color: transparent;
-  margin: auto;
-  bottom: 50%;
-  left: 0;
-  right: 0;
-  text-align: center;
-  transition-property: color;
-  transition-duration: 0.5s;
-  transition-timing-function: ease-in-out;
+.servicePhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .servicePhoto:hover img {
+    transform: scale(1.03);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .servicePhotoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .servicePhoto {
+    border-radius: 14px;
+  }
+}
+
+/* El modal de la foto, con los colores del sitio. */
+.photoModal .modal-content {
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background: var(--cream);
+}
+
+.photoModal .modal-header {
+  border-bottom: 0;
+  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+}
+
+.photoModal .modal-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.photoModal img {
+  display: block;
+  width: 100%;
+  height: auto;
 }

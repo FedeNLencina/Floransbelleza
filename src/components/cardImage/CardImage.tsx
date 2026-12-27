@@ -1,38 +1,26 @@
 import React from "react";
 import "./cardImage.css";
 import { ServiceListItem } from "src/types/ServiceListItem";
-import { LazyLoadImage } from "react-lazy-load-image-component";
-import "animate.css";
+
 type CardImageProps = {
   element: ServiceListItem;
-  openModal: (imgPath: string, serviceTitle: string) => void;
+  openModal: (imgPath: string) => void;
 };
 
+// Una foto de la grilla de servicios: tocarla la abre en grande.
+// Los títulos de esta colección de Firebase son nombres viejos de servicios
+// (algunos ya no se ofrecen), así que no los mostramos como categoría.
 export const CardImage = ({ element, openModal }: CardImageProps) => {
   return (
-    <>
-      <div className="col-sm-6 col-md-6 col-lg-4 cardCol d-flex justify-content-center aling-items-center animate__animated animate__fadeInLeft">
-        <div
-          className="card"
-          data-bs-toggle="modal"
-          data-bs-target="#exampleModal"
-          onClick={() => {
-            openModal(element.imagePath, element.title);
-          }}
-        >
-          <LazyLoadImage
-            src={element.imagePath}
-            className="card-img-top img-fluid cardImg"
-            alt="..."
-          />
-
-          <figcaption>
-            <h3>
-              <span>{element.title}</span>
-            </h3>
-          </figcaption>
-        </div>
-      </div>
-    </>
+    <button
+      type="button"
+      className="servicePhoto"
+      data-bs-toggle="modal"
+      data-bs-target="#servicePhotoModal"
+      onClick={() => openModal(element.imagePath)}
+      aria-label="Ver la foto más grande"
+    >
+      <img src={element.imagePath} alt="" loading="lazy" decoding="async" />
+    </button>
   );
 };

@@ -1,0 +1,30 @@
+/* Ancho común de las páginas internas: el mismo borde izquierdo que el hero. */
+.pageWrap {
+  width: 100%;
+  max-width: calc(1120px + 2 * clamp(1.25rem, 4vw, 2rem));
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+.pageHeader {
+  padding-top: clamp(2.5rem, 7vw, 5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.pageTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.pageLead {
+  max-width: 38rem;
+  margin: 1.25rem 0 0;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  color: #5c4a3d;
+}
