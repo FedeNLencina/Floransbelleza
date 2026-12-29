@@ -9,17 +9,19 @@ import { Courses } from "@components/courses/Courses";
 import Contact from "@components/contact/Contact";
 import { WhatsAppButton } from "@components/contact/whatssapButton/WhatssapButton";
 import { useAosRefresh } from "./hooks/useAosRefresh";
+import { useSeo } from "./hooks/useSeo";
 
 // Vive dentro del BrowserRouter para poder escuchar los cambios de ruta.
-function AosRefresher() {
+function RouteEffects() {
   useAosRefresh();
+  useSeo();
   return null;
 }
 
 function App() {
   return (
     <BrowserRouter>
-      <AosRefresher />
+      <RouteEffects />
       <a className="skipLink" href="#contenido">
         Saltar al contenido
       </a>
