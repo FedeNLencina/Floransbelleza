@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-02T01:31:48.308Z",
+  "title": "Design System: Floran's Belleza",
+  "extensions": {
+    "colorMeta": {
+      "brown": {
+        "role": "primary",
+        "displayName": "Marrón Logo",
+        "canonical": "rgb(98, 75, 59)",
+        "tonalRamp": [
+          "#140802",
+          "#352114",
+          "#564030",
+          "#786050",
+          "#9d8372",
+          "#c1a998",
+          "#dfcdc1",
+          "#f6ece6"
+        ]
+      },
+      "brown-deep": {
+        "role": "primary",
+        "displayName": "Marrón Logo Profundo",
+        "canonical": "rgb(78, 59, 46)",
+        "tonalRamp": [
+          "#120903",
+          "#332217",
+          "#544033",
+          "#766153",
+          "#9a8476",
+          "#bea99c",
+          "#ddcec4",
+          "#f5ede7"
+        ]
+      },
+      "blush": {
+        "role": "secondary",
+        "displayName": "Rubor",
+        "canonical": "rgb(248, 214, 207)",
+        "tonalRamp": [
+          "#150705",
+          "#36201b",
+          "#583d38",
+          "#7b5e58",
+          "#a0817b",
+          "#c3a6a0",
+          "#e1cbc7",
+          "#f7ebe9"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Crema",
+        "canonical": "rgb(250, 242, 234)",
+        "tonalRamp": [
+          "#0e0a07",
+          "#2b2520",
+          "#4a443d",
+          "#6c655e",
+          "#8f8881",
+          "#b3ada6",
+          "#d5d0cb",
+          "#f1eeeb"
+        ]
+      },
+      "cream-soft": {
+        "role": "neutral",
+        "displayName": "Crema Suave",
+        "canonical": "#f1e4d8",
+        "tonalRamp": [
+          "#0f0a06",
+          "#2d251c",
+          "#4d4339",
+          "#6f6459",
+          "#93877c",
+          "#b7aca1",
+          "#d7cfc8",
+          "#f2eee9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#2a211b",
+        "tonalRamp": [
+          "#0f0a07",
+          "#2d241f",
+          "#4d433c",
+          "#6e645d",
+          "#92877f",
+          "#b6aca5",
+          "#d7cfca",
+          "#f2edeb"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Tinta Suave",
+        "canonical": "#5c4a3d",
+        "tonalRamp": [
+          "#120904",
+          "#322318",
+          "#534134",
+          "#756254",
+          "#998577",
+          "#bdaa9d",
+          "#dccec4",
+          "#f4ede7"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Blanco",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "warm-paper": {
+        "role": "neutral",
+        "displayName": "Papel Cálido",
+        "canonical": "#f7f1ec",
+        "tonalRamp": [
+          "#0e0a08",
+          "#2b2521",
+          "#4a443f",
+          "#6b655f",
+          "#8f8882",
+          "#b3ada7",
+          "#d5d0cc",
+          "#f0eeec"
+        ]
+      },
+      "review-paper": {
+        "role": "neutral",
+        "displayName": "Papel de Reseñas",
+        "canonical": "#fbf3ee",
+        "tonalRamp": [
+          "#0e0a08",
+          "#2b2521",
+          "#4a433f",
+          "#6c6460",
+          "#8f8782",
+          "#b4aca8",
+          "#d5d0cc",
+          "#f1eeec"
+        ]
+      },
+      "photo-placeholder": {
+        "role": "neutral",
+        "displayName": "Espera de Foto",
+        "canonical": "rgb(243, 236, 230)",
+        "tonalRamp": [
+          "#0e0a08",
+          "#2b2521",
+          "#4a443f",
+          "#6b655f",
+          "#8f8882",
+          "#b3ada7",
+          "#d5d0cc",
+          "#f0eeec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título de páginas internas y bloque de las dueñas."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombre de cada servicio."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Reseñas, siempre en itálica."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Bajadas y párrafos destacados."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto general."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Detalles y notas."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Botones, navegación y links secundarios."
+      }
+    },
+    "shadows": [
+      {
+        "name": "barra-flotante",
+        "value": "0 0 0 1.5px var(--cream), 0 6px 18px rgba(62, 45, 33, 0.28)",
+        "purpose": "Barra de reserva del celular."
+      },
+      {
+        "name": "foto-levantada",
+        "value": "0 25px 40px rgba(85, 85, 85, 0.5)",
+        "purpose": "Foto de la galería de Inicio bajo el mouse."
+      },
+      {
+        "name": "anillo-foco",
+        "value": "0 0 0 5px rgb(98, 75, 59)",
+        "purpose": "Foco de teclado sobre botones y fondos marrones."
+      }
+    ],
+    "motion": [
+      {
+        "name": "boton",
+        "value": "180ms ease-out",
+        "purpose": "Cambio de color en botones."
+      },
+      {
+        "name": "foto-zoom",
+        "value": "300ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Acercamiento de fotos en la grilla de Servicios."
+      },
+      {
+        "name": "barra-entrada",
+        "value": "320ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrada de la barra de reserva del celular."
+      },
+      {
+        "name": "subrayado-nav",
+        "value": "400ms ease",
+        "purpose": "Subrayado de los links de navegación."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "500px"
+      },
+      {
+        "name": "sm",
+        "value": "576px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "992px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón de reserva",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La única acción en marrón lleno: reservar.",
+      "html": "<a href=\"#\" class=\"ds-book\">Reservá tu turno <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5\"/></svg></a>",
+      "css": ".ds-book { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 48px; padding: 0.6rem 1.6rem 0.5rem; border: 0; border-radius: 999px; font-family: var(--font-label); font-weight: 600; font-size: 1.15rem; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 180ms ease-out, color 180ms ease-out, transform 180ms ease-out; letter-spacing: 0.01em; background: var(--brown); color: var(--cream); } .ds-book:hover, .ds-book:focus-visible { background: var(--brown-deep); } .ds-book:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; box-shadow: 0 0 0 5px var(--brown); } .ds-book:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Botón de reserva sobre foto",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "Versión invertida para fotos oscuras.",
+      "html": "<div class=\"ds-dark\"><a href=\"#\" class=\"ds-book-dark\">Reservá tu turno <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5\"/></svg></a></div>",
+      "css": ".ds-dark { padding: 2rem; background: var(--brown-deep); text-align: center; } .ds-book-dark { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 48px; padding: 0.6rem 1.6rem 0.5rem; border: 0; border-radius: 999px; font-family: var(--font-label); font-weight: 600; font-size: 1.15rem; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 180ms ease-out, color 180ms ease-out, transform 180ms ease-out; letter-spacing: 0.01em; background: var(--cream); color: var(--brown); } .ds-book-dark:hover, .ds-book-dark:focus-visible { background: #fff; color: var(--brown-deep); } .ds-book-dark:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; box-shadow: 0 0 0 5px var(--brown); } .ds-book-dark:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acciones que no son reservar.",
+      "html": "<a href=\"#\" class=\"ds-secondary\">Preguntar por los talleres</a>",
+      "css": ".ds-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 48px; padding: 0.6rem 1.5rem 0.5rem; border: 0; border-radius: 999px; font-family: var(--font-label); font-weight: 600; font-size: 1.1rem; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 180ms ease-out, color 180ms ease-out, transform 180ms ease-out; border: 1.5px solid var(--brown); background: transparent; color: var(--brown); } .ds-secondary:hover, .ds-secondary:focus-visible { background: var(--brown); color: var(--cream); } .ds-secondary:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }"
+    },
+    {
+      "name": "Link de texto",
+      "kind": "custom",
+      "description": "Acción secundaria discreta, con área de toque de 44px.",
+      "html": "<a href=\"#\" class=\"ds-link\">Ver fotos de cada servicio</a>",
+      "css": ".ds-link { display: inline-block; padding-block: 0.7rem; font-family: var(--font-label); font-weight: 600; color: var(--brown); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-link:hover { color: var(--brown-deep); text-decoration-thickness: 2px; } .ds-link:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "description": "Links en Josefin Sans con subrayado que crece; el actual queda subrayado.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Inicio</a><a href=\"#\">Nosotras</a><a href=\"#\">Servicios</a><a href=\"#\">Talleres</a></nav>",
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; gap: 2rem; padding: 1rem; background: #fff; } .ds-nav a { color: #000; font-family: var(--font-label); font-weight: 600; font-size: 1.1rem; text-decoration: none; background: linear-gradient(var(--brown), var(--brown)) 0 100% / 0 0.1em no-repeat; transition: background-size 400ms; } .ds-nav a:hover, .ds-nav a:focus-visible, .ds-nav a[aria-current=page] { background-size: 100% 0.1em; } .ds-nav a:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Etiqueta sobre foto",
+      "kind": "chip",
+      "description": "Nombre del servicio sobre una foto de la galería.",
+      "html": "<div class=\"ds-photo\"><span class=\"ds-chip\">Semipermanente</span></div>",
+      "css": ".ds-photo { position: relative; width: 180px; height: 180px; border-radius: 20px; background: rgb(243, 236, 230); } .ds-chip { position: absolute; left: 0.6rem; bottom: 0.6rem; padding: 0.3em 0.75em 0.2em; border-radius: 999px; background: rgba(250, 242, 234, 0.94); color: var(--brown-deep); font-family: var(--font-label); font-size: 0.85rem; font-weight: 600; line-height: 1.3; }"
+    },
+    {
+      "name": "Fila de la carta",
+      "kind": "custom",
+      "description": "Una categoría de servicios entre líneas finas.",
+      "html": "<div class=\"ds-row\"><h3>Pestañas y cejas</h3><p class=\"ds-row-lead\">Una mirada definida sin tener que maquillarte cada mañana.</p><p>Lifting de pestañas, extensiones pelo por pelo, perfilado, diseño y laminado de cejas.</p></div>",
+      "css": ".ds-row { max-width: 46rem; padding: 1.75rem 0 2rem; border-block: 1px solid rgba(98, 75, 59, 0.22); font-family: var(--font-body); } .ds-row h3 { margin: 0; font-family: var(--font-display); font-size: 2rem; font-weight: 600; line-height: 1.05; color: var(--ink); } .ds-row p { max-width: 36rem; margin: 0.6rem 0 0; line-height: 1.6; color: #5c4a3d; } .ds-row .ds-row-lead { margin-top: 0.5rem; font-size: 1.1rem; line-height: 1.5; color: var(--ink); }"
+    },
+    {
+      "name": "Reseña",
+      "kind": "custom",
+      "description": "Cita de una clienta con línea fina arriba.",
+      "html": "<figure class=\"ds-review\"><blockquote>Hermoso espacio para dedicarse un lindo momento para una misma.</blockquote><figcaption>Cecilia Herrera</figcaption></figure>",
+      "css": ".ds-review { max-width: 22rem; margin: 0; padding: 1.25rem 0; border-top: 1px solid rgba(98, 75, 59, 0.25); } .ds-review blockquote { margin: 0 0 0.75rem; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.35rem; line-height: 1.4; color: #3b302a; } .ds-review figcaption { font-family: var(--font-label); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.03em; color: var(--brown); }"
+    },
+    {
+      "name": "Barra de reserva del celular",
+      "kind": "button",
+      "refersTo": "mobile-booking-bar",
+      "description": "Píldora fija abajo en el celular, con anillo crema.",
+      "html": "<a href=\"#\" class=\"ds-bar\">Reservá tu turno <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5\"/></svg></a>",
+      "css": ".ds-bar { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 48px; padding: 0; border: 0; border-radius: 999px; font-family: var(--font-label); font-weight: 600; font-size: 1.1rem; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 180ms ease-out, color 180ms ease-out, transform 180ms ease-out; display: flex; min-height: 52px; max-width: 282px; background: var(--brown); color: var(--cream); box-shadow: 0 0 0 1.5px var(--cream), 0 6px 18px rgba(62, 45, 33, 0.28); } .ds-bar:hover, .ds-bar:focus-visible { background: var(--brown-deep); } .ds-bar:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; box-shadow: 0 0 0 5px var(--brown); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La carta del salón",
+    "overview": "El sitio se lee como la carta que te dan al sentarte en el salón: nombres grandes, una explicación corta debajo y una línea fina entre una cosa y la siguiente. Es cálido y prolijo, cercano como un salón de barrio y con una terminación cuidada.\n\nEl color del sitio es sobrio para que el color lo pongan los trabajos. Sobre fondos blancos y papeles cálidos, las fotos reales de uñas y pestañas son lo más saturado de la pantalla. El marrón del logo marca dos cosas: dónde se reserva y quiénes atienden.\n\nLa densidad es baja. Cada sección tiene un título, un contenido y, como mucho, un pedido principal. Los componentes son suaves y seguros: botones en píldora bien llenos, fotos de esquinas redondeadas y respuestas cortas, sin rebotes.",
+    "keyCharacteristics": [
+      "Títulos grandes en serif de alto contraste; la itálica queda para la voz de la marca y de las clientas.",
+      "Marrón, crema y blanco como base; el rosa aparece apenas.",
+      "Listas separadas por líneas finas, sin tarjetas.",
+      "Fotos propias con esquinas redondeadas.",
+      "Superficies planas en reposo.",
+      "Un solo estilo de botón para reservar en todo el sitio."
+    ],
+    "rules": [
+      {
+        "name": "La Regla del Marrón que Reserva",
+        "body": "Un botón lleno en marrón siempre lleva a reservar. Las demás acciones usan contorno o texto subrayado.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de la Foto Protagonista",
+        "body": "Lo más saturado de la pantalla son los trabajos. Si un fondo o un adorno compite con las uñas de la foto, sobra.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de la Itálica con Voz",
+        "body": "La itálica de Cormorant se reserva para cuando alguien habla: la frase de la marca, la bajada de la galería y las reseñas.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla de la Serif Grande",
+        "body": "Cormorant tiene letras bajas y trazos finos. No baja de 1.25rem y nunca se usa para párrafos informativos.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Plano por Defecto",
+        "body": "En reposo, todo es plano. Solo lleva sombra lo que flota sobre la página o responde al mouse.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar el botón marrón lleno solo para reservar, siempre con el mismo texto y el aviso de que abre otra pestaña.",
+      "Do invertir el botón a crema cuando va sobre una foto oscura.",
+      "Do mostrar fotos reales de trabajos hechos en el salón, con esquinas de 20px (14px en las grillas del celular).",
+      "Do separar los elementos de una lista con líneas finas de 1px en marrón con transparencia.",
+      "Do mantener un área de toque de 44px o más en links y de 48px en botones.",
+      "Do poner una capa oscura al 50 % sobre cualquier foto que lleve texto encima.",
+      "Do respetar a quien pidió menos movimiento: sin entradas animadas ni desplazamientos suaves.",
+      "Do dejar libre la esquina inferior derecha del celular para el botón de WhatsApp."
+    ],
+    "donts": [
+      "Don't agregar sombras a secciones, listas o fotos en reposo.",
+      "Don't meter los servicios o las reseñas en tarjetas.",
+      "Don't mostrar dos botones de reserva iguales a la vez en la pantalla del celular.",
+      "Don't usar el rosa Rubor en botones, links o texto.",
+      "Don't escribir párrafos informativos en Cormorant ni usar su itálica como simple énfasis.",
+      "Don't depender del hover para mostrar información: en el celular no existe.",
+      "Don't cambiar la paleta o las tipografías en una sola página."
+    ]
+  }
+}
